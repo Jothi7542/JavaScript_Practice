@@ -1,47 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Table</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Form</title>
+
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 2px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    caption {
+      caption-side: top;
+      font-weight: bold;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      margin: 5px;
+      padding: 6px;
+    }
+  </style>
 </head>
+
 <body>
-    <form id="form-details">
-        <label for="fName">Name:</label>
-        <input type="text" id="fName" name="firstname" value="Jothi"/><br/><br/>
-        <label for="pEmail">Email:</label>
-        <input type="email" id="pEmail"/><br/><br/>
-        <label>Skills:</label>
-        <input type="checkbox" name="skills" value="html" id="html">
-        <label for="html">HTML:</label>
-        <input type="checkbox" name="skills" value="css" id="css">
-        <label for="css">CSS:</label>
-        <input type="checkbox" name="skills" value="javascript" id="js">
-        <label for="js">JAVASCRIPT:</label><br/><br/>
-        <button type="submit">Submit</button>
-    </form>
-    <table id="tabledetails">
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Skills</th>
-        </tr>
-        <tr>
-            <td>Jothi</td>
-            <td>Samikshaa</td>
-            <td>Sridevi</td>
-        </tr>
-        <tr>
-            <td>Jothi75@gmail.com</td>
-            <td>Samikshaa16@gmail.com</td>
-            <td>Sridevi16@gmail.com</td> 
-        </tr>
-        <tr>
-            <td>HTML,CSS,JAVASCRIPT</td>
-            <td>CSS</td>
-            <td>CSS,JAVASCRIPT</td>
-        </tr>
-    </table>
-   <script src="/tablecreate.js" ></script>
+
+  <form id="studentForm">
+    <input type="text" id="fullname" placeholder="Full Name" required>
+    <input type="number" id="age" placeholder="Age" min="1" required>
+    <input type="text" id="skill" placeholder="Skills">
+    <button type="submit">Submit</button>
+  </form>
+
+  <table>
+    <caption>Student List</caption>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Skill</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr>
+        <td>Jothi</td>
+        <td>19</td>
+        <td>Python</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("studentForm");
+    const nameInput = document.getElementById("fullname");
+    const ageInput = document.getElementById("age");
+    const skillInput = document.getElementById("skill");
+    const tableBody = document.getElementById("tableBody");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const age = ageInput.value.trim();
+      const skill = skillInput.value.trim() || "N/A";
+
+      if (name === "" || age === "") {
+        alert("Please fill all required fields");
+        return;
+      }
+
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${skill}</td>
+      `;
+
+      tableBody.appendChild(row);
+      form.reset();
+    });
+  </script>
+
 </body>
 </html>
